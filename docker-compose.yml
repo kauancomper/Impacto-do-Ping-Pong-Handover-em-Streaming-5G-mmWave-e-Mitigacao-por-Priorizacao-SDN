@@ -1,0 +1,22 @@
+# Uso:  docker compose up -d --build      (sobe o container "ns3-pingpong")
+#       docker compose exec ns3 bash      (abre um shell)
+# Os volumes nomeados mantem videos, saidas e analise entre execucoes (e sao bem mais rapidos
+# que bind mounts no Windows). Use `make export` para copiar os resultados para ./out.
+services:
+  ns3:
+    build: .
+    image: ns3-pingpong-5g-sdn
+    container_name: ns3-pingpong
+    init: true
+    tty: true
+    stdin_open: true
+    command: bash
+    volumes:
+      - video:/ns-3.49/ns-3.49/work/video
+      - out:/ns-3.49/ns-3.49/work/out
+      - analysis:/ns-3.49/ns-3.49/work/analysis
+
+volumes:
+  video:
+  out:
+  analysis:
