@@ -15,7 +15,7 @@ Kauan Comper · Andrey Guido · Josué Moura · Vitor Daniel
 <br>Sistemas de Informação — IGE/FACEEL — Universidade Federal do Sul e Sudeste do Pará (UNIFESSPA)
 <br>Disciplina de Gerência de Redes de Computadores · 3ª avaliação prática (Tema 1)
 
-[**Ler o artigo**](paper/artigo_completo.pdf) ·
+[**Ler o artigo**](paper/full_paper.pdf) ·
 [Resultados](results/resumo.txt) ·
 [Como reproduzir](#8-como-reproduzir) ·
 [Documentação técnica](docs/DOCUMENTACAO.md)
@@ -98,11 +98,13 @@ Este trabalho **simula** *streaming* de vídeo em uma rede 5G NR multicélula e 
 
 Três versões independentes, com as mesmas conclusões e os mesmos números, no template oficial da SBC:
 
-| Versão | Páginas | PDF | Quando usar |
+| Versão | Páginas | PDF | O que tem |
 |---|:-:|---|---|
-| Completa | 10 | [`artigo_completo.pdf`](paper/artigo_completo.pdf) | Leitura aprofundada: 8 tabelas, 6 figuras, discussão e ameaças à validade |
-| Intermediária | 7 | [`artigo_7p.pdf`](paper/artigo_7p.pdf) | Equilíbrio entre detalhe e concisão |
-| Curta | 4 | [`artigo_4p.pdf`](paper/artigo_4p.pdf) | Atende ao "3 a 4 laudas" do enunciado |
+| **Resumo expandido** | 4 | [`resumo_expandido.pdf`](paper/resumo_expandido.pdf) | Problema, método, resultados principais e conclusão, de forma condensada; cabe no limite de 3 a 4 laudas do enunciado |
+| **Short paper** | 7 | [`short_paper.pdf`](paper/short_paper.pdf) | Acrescenta arquitetura, tabela de parâmetros, QoS/QoE em tabela, testes pareados, PSNR no tempo e dose-resposta |
+| **Full paper** | 10 | [`full_paper.pdf`](paper/full_paper.pdf) | Versão completa: 8 tabelas, 6 figuras, discussão detalhada e ameaças à validade |
+
+> O enunciado da disciplina chama de *short paper* o artigo de 3 a 4 laudas; aqui essa versão se chama **resumo expandido**, e o nome *short paper* ficou com a de 7 páginas. Se a equipe preferir outra correspondência, basta renomear os arquivos.
 
 ---
 
@@ -204,10 +206,12 @@ pingpong-5g-sdn/
 │   └── fig_*.pdf / fig_*.png      figuras (main, frames, ho, tl, dose, psnr_ts, qos, qoe, arch)
 │
 ├── paper/                         artigo no template da SBC
-│   ├── artigo_completo.{tex,pdf}  10 páginas  (completo_1a3.tex, completo_4a5.tex)
-│   ├── artigo_7p.{tex,pdf}        7 páginas   (p7_1a3.tex, p7_4a5.tex)
-│   ├── artigo_4p.{tex,pdf}        4 páginas   (p4_1a3.tex, p4_4a5.tex, abstract4p_en.tex, resumo4p_pt.tex)
-│   ├── abstract_en.tex  resumo_pt.tex  refs.bib
+│   ├── resumo_expandido.{tex,pdf} 4 páginas  (resumo_expandido_1a3.tex, resumo_expandido_4a5.tex,
+│   │                                          resumo_expandido_abstract_en.tex, resumo_expandido_resumo_pt.tex)
+│   ├── short_paper.{tex,pdf}      7 páginas  (short_paper_1a3.tex, short_paper_4a5.tex)
+│   ├── full_paper.{tex,pdf}       10 páginas (full_paper_1a3.tex, full_paper_4a5.tex)
+│   ├── abstract_en.tex  resumo_pt.tex         resumos do short paper e do full paper
+│   ├── refs.bib                   bibliografia comum às três versões
 │   ├── tab_*.tex  fig_*.pdf       tabelas e figuras usadas pelos .tex (copiadas de results/)
 │   ├── sbc-template.sty  sbc.bst  caption2.sty   template oficial da SBC
 │   └── Makefile                   compila as três versões
@@ -289,9 +293,9 @@ python3 -I work/tools/process_run.py work/out/exemplo      # QoS, quadros, ping-
 
 ```bash
 make paper                          # as três versões, em paper/
-# ou, manualmente (troque o nome para artigo_7p ou artigo_4p):
+# ou, manualmente (troque o nome para short_paper ou resumo_expandido):
 cd paper
-pdflatex artigo_completo && bibtex artigo_completo && pdflatex artigo_completo && pdflatex artigo_completo
+pdflatex full_paper && bibtex full_paper && pdflatex full_paper && pdflatex full_paper
 ```
 
 No TeX Live (Linux) instale `texlive-latex-extra`, `texlive-lang-portuguese` e `texlive-fonts-recommended`. No MiKTeX habilite a instalação automática de pacotes.
@@ -371,7 +375,7 @@ cp out/analysis/* results/                           # opcional: atualiza os res
 make paper
 ```
 
-**Atenção:** os `.tex` do artigo citam números **escritos no texto** (por exemplo "18,2% para 12,2%", "ρ = 0,81", "p < 0,01"), não só os das tabelas. Com uma campanha nova, confira `results/resumo.txt` e atualize esses trechos em `paper/completo_*.tex`, `p7_*.tex` e `p4_*.tex`. O texto atual corresponde exatamente à campanha publicada em `results/`.
+**Atenção:** os `.tex` do artigo citam números **escritos no texto** (por exemplo "18,2% para 12,2%", "ρ = 0,81", "p < 0,01"), não só os das tabelas. Com uma campanha nova, confira `results/resumo.txt` e atualize esses trechos em `paper/full_paper_*.tex`, `short_paper_*.tex` e `resumo_expandido_*.tex`. O texto atual corresponde exatamente à campanha publicada em `results/`.
 
 ---
 
@@ -441,4 +445,4 @@ Há também um [`CITATION.cff`](CITATION.cff) (o GitHub mostra o botão "Cite th
 
 **Créditos:** feito com [ns-3](https://www.nsnam.org/), [5G-LENA](https://5g-lena.cttc.es/) (CTTC), [OFSwitch13](https://github.com/ljerezchaves/ofswitch13) (L. J. Chaves), [EvalVid](http://www2.tkn.tu-berlin.de/research/evalvid/) (Klaue et al.) e a imagem `vitordrsilva/ns3-adaptado` usada pela turma.
 
-**Pendências antes de publicar:** conferir os dados bibliográficos de [`paper/refs.bib`](paper/refs.bib) (escritos de memória, sem consulta às fontes), confirmar com o professor qual versão do artigo entregar e definir a licença.
+**Pendências antes de publicar:** definir a licença e confirmar com o professor qual versão do artigo entregar.

@@ -16,9 +16,9 @@ Este documento reúne o que foi feito, o que foi descoberto e corrigido no camin
 | Pasta / arquivo | Conteúdo |
 |---|---|
 | `Dockerfile`, `docker-compose.yml`, `Makefile` | Ambiente reprodutível (imagem da disciplina + ffmpeg/GPAC/Python + patch + simulação) e atalhos |
-| `paper/artigo_completo.pdf` | Artigo **completo**, 10 páginas (8 tabelas e 6 figuras) |
-| `paper/artigo_7p.pdf` | Versão **intermediária**, 7 páginas (mesmas conclusões, menos tabelas/figuras e texto mais enxuto) |
-| `paper/artigo_4p.pdf` | Versão **curta**, 4 páginas (a que cabe no "3 a 4 laudas" do enunciado) |
+| `paper/resumo_expandido.pdf` | **Resumo expandido**, 4 páginas (a que cabe no "3 a 4 laudas" do enunciado) |
+| `paper/short_paper.pdf` | **Short paper**, 7 páginas (mesmas conclusões, com arquitetura, tabelas de QoS/QoE, testes pareados e dose-resposta) |
+| `paper/full_paper.pdf` | **Full paper**, 10 páginas (8 tabelas e 6 figuras, discussão detalhada e ameaças à validade) |
 | `results/` | Tabelas (CSV/LaTeX), figuras (PDF/PNG), `resumo.txt`, `campanha_dados.tgz` (dados das 30 rodadas) |
 | `src/scratch/pingpong-sdn-evalvid.cc` | Simulação NS-3 |
 | `src/evalvid-patch/` | Patch no módulo EvalVid do ns-3 |
@@ -92,9 +92,10 @@ Cada item abaixo mudaria o resultado ou impediria a simulação se passasse desp
 - **Só 5 sementes** (o plano era 10). Uma simulação de 36 s leva ~20–35 min de CPU; a campanha completa levou várias horas. Para 10 sementes: `bash tools/run_campaign.sh 10 20 work/out/camp` (as rodadas prontas são puladas) e rodar o `analyze.py` de novo.
 - **Teste de Wilcoxon:** com n = 5 o valor mínimo possível do p exato bilateral é 0,0625, então ele não alcança significância. O artigo reporta o **teste *t* pareado** e a contagem de sementes em que o SDN melhorou (5 de 5).
 - **Três versões do artigo.** O enunciado pede 3 a 4 laudas, mas a equipe decidiu que até 6–7 páginas é aceitável para dar mais riqueza (tabelas e gráficos); **confirmar com o professor** qual versão entregar. Todas dizem as mesmas conclusões e usam os mesmos números.
-  - *Completa (10 p.):* arquitetura, tabelas de parâmetros e de vídeos, 2 tabelas de QoS/QoE, testes pareados, perda por janela, comparação entre vídeos, figuras de handover, PSNR no tempo, dose-resposta e subseção de ameaças à validade.
-  - *Intermediária (7 p.):* sem a figura do exemplo de ping-pong e sem a tabela de perda de quadros por tipo.
-  - *Curta (4 p.):* sem figura de arquitetura, sem tabelas além da de rádio/handover; a referência de conectividade dupla (Polese et al.) sai do texto.
+  - *Full paper (10 p.):* arquitetura, tabelas de parâmetros e de vídeos, 2 tabelas de QoS/QoE, testes pareados, perda por janela, comparação entre vídeos, figuras de handover, PSNR no tempo, dose-resposta e subseção de ameaças à validade.
+  - *Short paper (7 p.):* sem a figura do exemplo de ping-pong e sem a tabela de perda de quadros por tipo.
+  - *Resumo expandido (4 p.):* sem figura de arquitetura, sem tabelas além da de rádio/handover; a referência de conectividade dupla (Polese et al.) sai do texto.
+  - *Nomes:* o enunciado chama de *short paper* o artigo de 3 a 4 laudas; aqui essa versão é o **resumo expandido** e o nome *short paper* ficou com a de 7 páginas. Para outra correspondência, basta renomear os arquivos.
 - **Eixos truncados** nas figuras de PSNR, SSIM e MOS (indicado com `*` na legenda), porque as diferenças são pequenas frente ao valor absoluto.
 - **O SDN só atua no lado SGi** (entre servidor e PGW). Ele não vê nem controla a interface aérea nem o X2. Por isso não consegue recuperar a perda gerada no handover. Esta é uma conclusão do trabalho, não um defeito de implementação.
 
@@ -114,8 +115,8 @@ Cada item abaixo mudaria o resultado ou impediria a simulação se passasse desp
 ## 7. Pendências para a equipe
 
 - [x] **Autores:** Kauan Comper, Andrey Guido, Josué Moura e Vitor Daniel (informados pela equipe; o enunciado lista os nomes de forma diferente, ex. "Josué Medeiros", então confirme a grafia).
-- [ ] (Opcional) **E-mails** na primeira página: acrescentar `\email{...}` ao bloco `\address` de `paper/artigo_completo.tex`, `artigo_7p.tex` e `artigo_4p.tex` (o bloco é igual nos três, alterar nos três).
-- [ ] **Referências:** conferir autores, volume, páginas e ano de cada uma em `paper/refs.bib`. Foram escritas de memória, sem consulta às fontes.
+- [ ] (Opcional) **E-mails** na primeira página: acrescentar `\email{...}` ao bloco `\address` de `paper/full_paper.tex`, `short_paper.tex` e `resumo_expandido.tex` (o bloco é igual nos três, alterar nos três).
+- [x] **Referências:** `paper/refs.bib` foi mantido como está por decisão da equipe. Observação de transparência: as entradas foram escritas de memória, sem consulta às fontes.
 - [ ] **Data de entrega:** o enunciado cita duas datas diferentes (09/12/2026 e 16/12/2026). Confirmar com o professor.
 - [ ] Escolher qual das três versões entregar e confirmar com o professor se o limite de 3 a 4 laudas pode ser excedido (a versão curta de 4 páginas já inclui as referências).
 - [ ] (Opcional) rodar as sementes 6 a 10 para fortalecer os intervalos de confiança.
@@ -132,10 +133,10 @@ O fluxo completo está no `README.md` da raiz. Resumo: `docker compose up -d --b
 - Uma rodada de 36 s simulados leva ~20–35 min de CPU. Com 8 em paralelo o desempenho por rodada foi ~2,4× melhor do que com 20 em paralelo.
 - O Windows não tem Python instalado; os scripts rodam **dentro do container**. Se usar `docker cp` pelo Git Bash, prefixe com `MSYS_NO_PATHCONV=1`.
 
-**Compilar o artigo** (`make paper`, ou manualmente; precisa de LaTeX local). Troque `artigo_completo` por `artigo_7p` ou `artigo_4p` conforme a versão:
+**Compilar o artigo** (`make paper`, ou manualmente; precisa de LaTeX local). Troque `full_paper` por `short_paper` ou `resumo_expandido` conforme a versão:
 ```
 cd paper
-pdflatex artigo_completo && bibtex artigo_completo && pdflatex artigo_completo && pdflatex artigo_completo
+pdflatex full_paper && bibtex full_paper && pdflatex full_paper && pdflatex full_paper
 ```
 Se aparecer "Missing \begin{document}", apague `*.aux`, `*.bbl` e `*.blg` e compile de novo (um `.aux` de uma compilação interrompida fica corrompido). O template SBC original tem um conflito de `inputenc`; os `.tex` daqui usam só UTF-8. No PowerShell, escreva `"$($n).tex"` em vez de `"$n.tex"` dentro de laços.
 
@@ -163,9 +164,9 @@ pingpong-5g-sdn/
 │   ├── fig_*.pdf / fig_*.png             figuras
 │   └── campanha_dados.tgz                métricas, handovers, fluxos e rádio das 30 rodadas
 └── paper/
-    ├── artigo_completo.tex / .pdf        10 páginas (usa completo_1a3.tex, completo_4a5.tex)
-    ├── artigo_7p.tex / .pdf              7 páginas  (usa p7_1a3.tex, p7_4a5.tex)
-    ├── artigo_4p.tex / .pdf              4 páginas  (usa p4_1a3.tex, p4_4a5.tex, abstract4p_en.tex, resumo4p_pt.tex)
+    ├── resumo_expandido.tex / .pdf       4 páginas  (usa resumo_expandido_1a3.tex, resumo_expandido_4a5.tex, resumo_expandido_abstract_en.tex, resumo_expandido_resumo_pt.tex)
+    ├── short_paper.tex / .pdf            7 páginas  (usa short_paper_1a3.tex, short_paper_4a5.tex)
+    ├── full_paper.tex / .pdf             10 páginas (usa full_paper_1a3.tex, full_paper_4a5.tex)
     ├── abstract_en.tex  resumo_pt.tex  refs.bib   (resumos das versões completa e 7p; bibliografia comum)
     ├── tab_*.tex  fig_*.pdf              tabelas e figuras geradas por analyze.py
     ├── Makefile                          compila as três versões
