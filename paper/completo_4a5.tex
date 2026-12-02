@@ -1,0 +1,126 @@
+\section{Avaliação de Desempenho e Discussão dos Resultados}
+
+\subsection{Rádio e handover}
+
+A Tabela~\ref{tab:ho} e a Figura~\ref{fig:ho} resumem a rede de acesso. O A3 agressivo gera 52 handovers por UE por minuto, dos quais 78\% fazem parte de um ping-pong; os ajustes B e C reduzem esses valores para 35 e 71\% e para 8 e 18\%. A fração dos pacotes de vídeo enviados dentro de janelas de handover cai de 21\% (A) para 15\% (B) e 3,5\% (C). O painel da direita da Figura~\ref{fig:ho} mostra o mecanismo: com o SINR do UE caindo repetidas vezes abaixo de 0~dB (mínimo próximo de $-35$~dB), ele faz 17 handovers em 8~s, alternando entre as células 1, 2, 4 e 5. O SINR médio é parecido nos três ajustes ($\approx$14~dB), mas fica abaixo de 0~dB em cerca de 20\% do tempo em todos: o desvanecimento mmWave, e não só o handover, limita o enlace.
+
+\begin{table}[!ht]
+\centering
+\caption{Rádio e handover dos UEs de vídeo (média $\pm$ IC 95\%; baseline e SDN agregados).}
+\label{tab:ho}
+\footnotesize
+\input{tab_ho.tex}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{fig_ho.pdf}
+\caption{Handovers por UE por minuto, fração de handovers em ping-pong (IC 95\%) e exemplo de ping-pong de um UE (SINR e célula servidora).}
+\label{fig:ho}
+\end{figure}
+
+\subsection{QoS na rede}
+
+A Tabela~\ref{tab:qos} e a Figura~\ref{fig:main} comparam baseline e SDN. O SDN reduz a perda de pacotes de 18,2\% para 12,2\% (A), de 16,4\% para 11,2\% (B) e de 13,9\% para 8,8\% (C), e o atraso médio em 9,0, 4,5 e 6,4~ms, com melhora nas 5 sementes. O \emph{jitter} cai de forma significativa só em A e C (0,31 e 0,19~ms), pois é dominado pela interface aérea, que o SDN não controla. A vazão do vídeo sobe porque há menos perda. O custo do SDN é a vazão do tráfego concorrente, que cai de $\approx$90 para $\approx$67~Mb/s (painel inferior direito da Figura~\ref{fig:main}), efeito esperado do \emph{meter} de 80~Mb/s.
+
+\begin{table}[!ht]
+\centering
+\caption{QoS por ajuste de handover e cenário (média das sessões de vídeo por semente $\pm$ IC 95\%).}
+\label{tab:qos}
+\footnotesize
+\input{tab_qos.tex}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{fig_main.pdf}
+\caption{QoS e QoE por ajuste de handover, cenário e vídeo (barras de erro: IC 95\%; *eixo truncado). O painel inferior direito mostra o custo do SDN.}
+\label{fig:main}
+\end{figure}
+
+\subsection{Qualidade de experiência}
+
+O PSNR sobe de 40,9 para 42,6~dB em A, de 41,6 para 42,7~dB em B e de 42,0 para 43,5~dB em C, e o MOS de 4,29 para 4,46, de 4,36 para 4,47 e de 4,40 para 4,55 (Tabela~\ref{tab:qoe}). Ficamos, porém, longe do teto sem perdas (49~dB e SSIM de 0,993): mesmo com SDN o PSNR médio fica 5,5 a 6,5~dB abaixo dele, o que reflete a perda residual de rádio. A Figura~\ref{fig:psnr} mostra o efeito ao longo do tempo para um UE: o PSNR cai de $\approx$50 para 26--30~dB em episódios de 0,5 a 1,5~s, porque a perda de um quadro de referência degrada os quadros seguintes do GoP. Com SDN, alguns episódios ficam mais curtos ou desaparecem (por exemplo, em torno de 5,5--6,5~s e 8--9~s), mas os que coincidem com sequências de handovers (15--17~s e 19--20~s) persistem.
+
+\begin{table}[!ht]
+\centering
+\caption{QoE e perda de quadros por tipo (média $\pm$ IC 95\%).}
+\label{tab:qoe}
+\scriptsize
+\input{tab_qoe.tex}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{fig_psnr_ts.pdf}
+\caption{PSNR por quadro de um UE (V$_{\mathrm{baixo}}$, ajuste A, semente 1) no baseline e com SDN; linhas verticais: handovers do UE.}
+\label{fig:psnr}
+\end{figure}
+
+\subsection{Significância da melhora com SDN}
+
+A Tabela~\ref{tab:tests} mostra a diferença pareada SDN $-$ baseline. A perda de pacotes cai 5,1 a 6,0 pontos percentuais (p.p.), o atraso 4,5 a 9,0~ms, e o PSNR, o SSIM e o MOS sobem, com $p<0{,}04$ em todos os casos, exceto o \emph{jitter} em B ($p=0{,}15$). A redução da perda de quadros é parecida para os três tipos (I: 5,8 a 7,9~p.p.; P: 5,5 a 7,3; B: 4,8 a 6,7), de modo que o SDN beneficia os quadros I na mesma proporção que os demais. Em todos os ajustes o SDN foi melhor nas 5 sementes para perda de pacotes, atraso, perda de quadros, PSNR e SSIM. Com $n=5$, o teste de Wilcoxon exato não pode ter $p$ menor que 0,0625, por isso reportamos o teste $t$ pareado e a contagem de sementes.
+
+\begin{table}[!ht]
+\centering
+\caption{Diferença pareada SDN $-$ baseline (valor-$p$ do teste $t$ entre parênteses; todas as sessões de vídeo).}
+\label{tab:tests}
+\footnotesize
+\input{tab_tests.tex}
+\end{table}
+
+\subsection{Taxa de handover e perda (dose-resposta)}
+
+A Figura~\ref{fig:dose} relaciona a perda de cada rodada à taxa de handover. A perda de pacotes cresce com a taxa de handover: $\rho$ de Spearman de 0,81 no baseline ($p<0{,}001$) e de 0,71 com SDN ($p=0{,}003$) entre as 15 rodadas de cada cenário. A regressão linear indica $+1{,}0$~p.p. de perda (baseline) e $+0{,}8$~p.p. (SDN) para cada $+10$ handovers por UE por minuto ($r^2=0{,}58$ e $0{,}54$). Para a perda de quadros a relação é mais fraca: não é significativa para quadros I ($\rho=0{,}38$, $p=0{,}17$ no baseline) e é significativa só no baseline para quadros B ($\rho=0{,}56$, $p=0{,}03$); com 15 pontos por cenário, o poder estatístico é limitado. Mesmo com poucos handovers (ajuste C), a perda de pacotes continua em 9 a 14\%, o que confirma a contribuição do desvanecimento.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{fig_dose.pdf}
+\caption{Perda de pacotes e de quadros I e B por rodada em função da taxa de handover, com regressão linear por cenário.}
+\label{fig:dose}
+\end{figure}
+
+\subsection{Quadros I versus P/B e efeito do ping-pong}
+
+Os quadros I perdem mais que P e B em todos os ajustes e cenários (Tabela~\ref{tab:qoe}): em A/baseline, 28,9\% (I), 26,1\% (P) e 23,3\% (B). A razão I/B fica entre 1,22 e 1,34 ($p<0{,}01$ no teste pareado) e I contra P tem $p<0{,}03$. A diferença é moderada, e não drástica como a hipótese esperava. Isso ocorre porque as perdas vêm em rajadas, causadas por desvanecimento e handover, que atingem quadros de qualquer tipo; o quadro I, com $\approx$25 pacotes contra 5 a 16 dos B e P, é atingido com mais frequência, mas não de forma desproporcional.
+
+A Figura~\ref{fig:frames} e a Tabela~\ref{tab:win} separam a perda por janela. Em A/baseline, a perda de quadros nas janelas de ping-pong é de 42,5\% (I), 38,3\% (P) e 35,6\% (B), isto é, 1,7 a 1,8 vez a perda fora de handovers (25,1, 22,8 e 19,9\%). O SDN reduz em 7 a 9 pontos a perda fora de handover (quadros I: 25,1\% para 16,7\%), mas apenas 2 a 4 pontos nas janelas de ping-pong (quadros I: 42,5\% para 38,5\%). Assim, a razão entre a perda em ping-pong e fora de handover sobe de 1,7--1,8 para 2,3--2,5 com SDN: ele remove a perda por congestionamento, e o que sobra concentra-se nas janelas de handover, onde atua a interrupção da interface aérea. No ajuste C há poucos quadros em janelas de ping-pong ($\approx$4 quadros I por rodada), de modo que as colunas PP desse ajuste são ruidosas e não devem ser interpretadas isoladamente. Por UE, o número de ping-pongs correlaciona-se com a perda de quadros I no ajuste A (Spearman $\rho=0{,}56$ no baseline e $0{,}63$ com SDN; $p<0{,}001$) e em B/baseline ($0{,}36$; $p=0{,}025$), mas não em C.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{fig_frames.pdf}
+\caption{Perda de quadros por tipo: fora de handover (F), em handover normal (H) e em ping-pong (PP).}
+\label{fig:frames}
+\end{figure}
+
+\begin{table}[!ht]
+\centering
+\caption{Perda de quadros por tipo, fora de handover e em janelas de ping-pong (PP).}
+\label{tab:win}
+\footnotesize
+\input{tab_win.tex}
+\end{table}
+
+\subsection{Os vídeos distintos se comportam de forma diferente?}
+
+A Tabela~\ref{tab:video} compara V$_{\mathrm{alto}}$ com V$_{\mathrm{baixo}}$. A perda de pacotes é equivalente nos dois vídeos ($p\ge0{,}15$) e a perda total de quadros também ($p\ge0{,}32$), mas V$_{\mathrm{alto}}$ tem pior qualidade no baseline: SSIM $-0{,}014$ a $-0{,}017$ (significativo nos três ajustes) e PSNR $-1{,}1$ a $-1{,}8$~dB (significativo em A e C). Com SDN, a diferença de PSNR e de MOS deixa de ser significativa em todos os ajustes, e a de SSIM só se mantém em A.
+
+\begin{table}[!ht]
+\centering
+\caption{V$_{\mathrm{alto}}$ $-$ V$_{\mathrm{baixo}}$ (valor-$p$ do teste $t$ pareado entre parênteses).}
+\label{tab:video}
+\scriptsize
+\input{tab_video.tex}
+\end{table}
+
+Tecnicamente, a estrutura de quadros explica o padrão (Tabela~\ref{tab:videos}). Os quadros I têm $\approx$25 pacotes nos dois vídeos, mas os P e B de V$_{\mathrm{alto}}$ são 1,8 e 2,0 vezes maiores (16,4 e 10,2 contra 9,2 e 5,2 pacotes), e o quadro I responde por 17\% do volume de V$_{\mathrm{alto}}$ contra 28\% de V$_{\mathrm{baixo}}$. Em V$_{\mathrm{alto}}$, portanto, mais da informação está em quadros P e B, que carregam a variação temporal. Para a mesma taxa de perda, os quadros perdidos têm mais conteúdo e a ocultação do decodificador (repetir o quadro anterior) funciona pior com mais movimento, o que reduz mais o SSIM. Quanto às filas, uma rajada de 25 pacotes de um quadro I a 1~Gb/s chega ao gargalo de 150~Mb/s e pode encher a fila; a priorização SDN a tira da disputa com o tráfego concorrente, o que é compatível com a menor diferença entre os vídeos observada com SDN. Essa explicação é uma interpretação dos dados, não foi testada isoladamente.
+
+\subsection{Ameaças à validade}
+
+Os resultados valem para este cenário e têm limites. (i) Foram 5 sementes por combinação, o que dá ICs largos para métricas de janelas pequenas. (ii) O ajuste C foi incluído após ver os primeiros resultados, o que é uma decisão \emph{a posteriori}, embora não altere os ajustes A e B. (iii) 7 das 240 sessões de vídeo (2,9\%) não iniciaram em 36~s e foram excluídas das médias. (iv) As janelas de handover são uma heurística e podem atribuir ao handover perdas de outra origem. (v) O bloqueio é modelado apenas pela transição LOS/NLOS do UMi, sem bloqueadores explícitos. (vi) O tráfego concorrente é UDP, sem a dinâmica de controle de congestão do TCP. (vii) Os dois vídeos vêm do mesmo conteúdo, e o de alta movimentação é o mesmo clipe acelerado. (viii) O aumento do atraso com handover amortecido (32 para 40~ms de A para C) não teve a causa isolada.
+
+\section{Conclusão e Trabalhos Futuros}
+
+O ping-pong concentra a perda: nas janelas de handover a perda de quadros é de 1,7 a 1,8 vez a de fora, e a perda de pacotes cresce com a taxa de handover ($\rho=0{,}81$). Os quadros I perdem 1,2 a 1,3 vez mais que os B, uma diferença menor que a sugerida pela hipótese de degradação drástica, porque as perdas vêm em rajadas. A priorização SDN no \emph{backhaul} melhorou todas as métricas nas 5 sementes (perda de pacotes $-5$ a $-6$ p.p., atraso $-4{,}5$ a $-9$~ms, PSNR $+1{,}1$ a $+1{,}6$~dB), mas atua sobretudo fora dos handovers: nas janelas de ping-pong a perda de quadros cai só 2 a 4 pontos. Isso confirma que o SDN do lado SGi mitiga o congestionamento, não a interrupção da interface aérea. Amortecer o handover (histerese e TTT maiores) reduz mais a perda, ao custo de maior atraso. Os dois vídeos têm perdas equivalentes, mas o de alta movimentação sofre mais em SSIM e PSNR, diferença que o SDN reduz.
+
+Como trabalhos futuros: (i) um controlador SDN que reage a eventos de handover, por exemplo reservando banda ao fluxo do UE em transição; (ii) conectividade dupla~\cite{polese2017} para reduzir a interrupção; (iii) prioridade por tipo de quadro, com marcação DSCP dos quadros I; (iv) o modelo de bloqueio explícito do 3GPP; (v) tráfego concorrente TCP; e (vi) mais sementes e mais vídeos.
