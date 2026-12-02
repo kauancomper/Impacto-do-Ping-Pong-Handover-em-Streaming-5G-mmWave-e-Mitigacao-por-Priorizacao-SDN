@@ -1,0 +1,21 @@
+\section{Introdução}
+
+Na faixa FR2 (ondas milimétricas) do 5G NR, a alta atenuação e o bloqueio exigem células densas~\cite{rappaport2013}. Um usuário em movimento cruza fronteiras com frequência e o enlace oscila, o que pode levar ao \emph{ping-pong}: a migração da célula $A$ para $B$ e o retorno a $A$ em poucos segundos~\cite{tayyab2019}. No vídeo comprimido, o quadro I é a referência do GoP, é grande (dezenas de pacotes) e sua perda se propaga até o próximo quadro I; os quadros P e B são menores.
+
+Este trabalho (Tema~1) quantifica o impacto do ping-pong no \emph{streaming} mmWave, compara a perda de quadros I com a de P/B e avalia quanto uma priorização SDN no \emph{backhaul} (OpenFlow~1.3) mitiga as perdas. A hipótese é que o SDN elimina a perda por congestionamento, mas não a da interface aérea durante o handover. Classificamos os handovers em ping-pong e normais, medimos as perdas de cada janela e analisamos com intervalos de confiança (IC) e testes pareados.
+
+\section{Fundamentação Técnica}
+
+\textbf{Handover.} O evento A3 do RRC~\cite{3gpp38331} dispara o handover quando a RSRP da vizinha supera a da servidora por uma histerese durante um \emph{time-to-trigger} (TTT). Valores pequenos reagem rápido, mas favorecem o ping-pong~\cite{tayyab2019}. Aqui o foco é o que o SDN do núcleo consegue fazer.
+
+\textbf{Vídeo e ferramentas.} O EvalVid~\cite{klaue2003} reconstrói o vídeo recebido e calcula o PSNR por quadro, mapeado em MOS (5 se $>$37~dB; 4 se $>$31; 3 se $>$25; 2 se $>$20; 1 nos demais casos); complementamos com o SSIM~\cite{wang2004}. O OpenFlow~\cite{mckeown2008} classifica fluxos e os direciona a filas de prioridade ou \emph{meters}; o OFSwitch13~\cite{chaves2016} o implementa no ns-3 e o 5G-LENA~\cite{patriciello2019}, o NR com canal 3GPP~\cite{3gpp38901}.
+
+\section{Metodologia e Cenário de Simulação}
+
+\textbf{Arquitetura.} Usamos o ns-3.49 com 5G-LENA, OFSwitch13 e um porte do EvalVid. O servidor de vídeo e o tráfego concorrente ficam em um \emph{host} remoto, ligado por um switch OpenFlow (controlado por um controlador SDN) ao PGW do EPC; o enlace switch--PGW é o gargalo (150~Mb/s, fila de 500 pacotes). O acesso tem 6~gNBs em grade 3$\times$2 (100~m entre sítios) a 28~GHz, 100~MHz, numerologia~3, canal UMi com LOS/NLOS atualizado a cada 100~ms (mecanismo de bloqueio) e handover A3 sobre X2.
+
+\textbf{Tráfego.} São 18 UEs com mobilidade \emph{RandomWaypoint} (5--10~m/s): 8 recebem vídeo (4 de cada tipo) e 10 recebem UDP \emph{on/off} (20~Mb/s em ON). Os vídeos têm 30~s, 1280$\times$720, 30~quadros/s, MPEG-4, GoP I\,B\,B\,P de 12 quadros: V$_{\mathrm{baixo}}$ (baixa movimentação, 1,8~Mb/s) e V$_{\mathrm{alto}}$ (o mesmo conteúdo a 3$\times$, 3,0~Mb/s). O vídeo bruto é a referência de PSNR/SSIM (sem perdas: 49~dB e 0,993).
+
+\textbf{Cenários.} No \emph{baseline} o switch é um \emph{learning switch} com fila única. No \emph{SDN} o controlador envia o vídeo (UDP, portas de origem 5000--5007) à fila de prioridade~0 e o demais UDP à fila~1, sob um \emph{meter} de 80~Mb/s. Três ajustes do A3 (histerese/TTT) variam a propensão ao ping-pong: \textbf{A} (1~dB/40~ms), \textbf{B} (3~dB/160~ms) e \textbf{C} (6~dB/480~ms).
+
+\textbf{Métricas.} QoS: atraso, \emph{jitter} (variação absoluta média do atraso entre pacotes consecutivos), vazão e perda; rádio: SINR e MCS; QoE: PSNR, SSIM, MOS e perda de quadros I, P e B (perdido se algum de seus pacotes se perde). Ping-pong é o retorno à célula anterior em até 2~s (os dois handovers do par são marcados); as perdas são associadas a janelas de $-50$/$+200$~ms em torno de cada handover. Cada combinação usa 5 sementes (mesma semente, mesma mobilidade em baseline e SDN); reportamos média e IC de 95\% (t de Student) e teste $t$ pareado.
