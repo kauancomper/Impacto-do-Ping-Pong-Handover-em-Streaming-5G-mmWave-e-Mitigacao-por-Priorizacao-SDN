@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Se você usar este trabalho, cite-o como abaixo."
+title: "Impacto do Ping-Pong Handover em Streaming 5G mmWave e Mitigação por Priorização SDN"
+type: software
+authors:
+  - family-names: "Comper"
+    given-names: "Kauan"
+  - family-names: "Guido"
+    given-names: "Andrey"
+  - family-names: "Moura"
+    given-names: "Josué"
+  - family-names: "Daniel"
+    given-names: "Vitor"
+abstract: >-
+  Simulação (NS-3, 5G-LENA, OFSwitch13 e EvalVid) de streaming de vídeo em uma rede 5G
+  mmWave de 6 gNBs a 28 GHz, comparando um learning switch (baseline) com um backhaul SDN
+  que prioriza o vídeo, sob três ajustes de handover A3. Inclui código, dados da campanha
+  e o artigo (template SBC).
+keywords:
+  - 5G NR
+  - mmWave
+  - ping-pong handover
+  - SDN
+  - OpenFlow
+  - QoE
+  - ns-3
