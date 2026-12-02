@@ -1,0 +1,18 @@
+# Fins de linha LF nos arquivos que rodam no container Linux (CRLF quebra scripts e Dockerfile).
+* text=auto
+*.sh        text eol=lf
+*.py        text eol=lf
+*.cc        text eol=lf
+*.h         text eol=lf
+*.tex       text eol=lf
+*.bib       text eol=lf
+*.sty       text eol=lf
+*.bst       text eol=lf
+*.yml       text eol=lf
+Dockerfile  text eol=lf
+Makefile    text eol=lf
+
+# binarios
+*.pdf       binary
+*.png       binary
+*.tgz       binary

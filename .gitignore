@@ -1,0 +1,28 @@
+# LaTeX
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# saidas locais (make export)
+out/
+
+# Python
+__pycache__/
+*.pyc
+
+# videos e saidas pesadas (regeneraveis com `make videos`)
+*.yuv
+*.m4v
+work/
+
+# editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

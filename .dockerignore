@@ -1,0 +1,10 @@
+.git
+paper
+docs
+out
+results/*.png
+results/*.pdf
+results/*.csv
+results/*.tex
+results/*.txt
+*.md
